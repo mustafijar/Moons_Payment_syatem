@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOONs Transaction</title>
+
+    <!-- Daisy -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+
+    <!-- Tailwind CSS  -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+<style>
+    /* Service Buttons */
+
+    .service-btn {
+        height: 55px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        font-size: 10px;
+        color: #4b5563;
+        transition: 0.2s;
+    }
+
+    .service-btn:hover {
+        border-color: #3b82f6;
+    }
+
+    .service-btn.active {
+        border: 1px solid #3b82f6;
+        background: #eff6ff;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+
+    /* Form Labels */
+
+    .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+
+    /* Form Inputs */
+
+    .form-input {
+        width: 100%;
+        height: 44px;
+        background: #f3f4f6;
+        border: none;
+        outline: none;
+        border-radius: 999px;
+        padding: 0 14px;
+        font-size: 12px;
+        color: #374151;
+    }
+
+    .form-input:focus {
+        outline: 1px solid #3b82f6;
+        background: #f9fafb;
+    }
+
+    .form-input::placeholder {
+        color: #9ca3af;
+    }
+
+
+    /* Submit Button */
+
+    .submit-btn {
+        width: 100%;
+        height: 44px;
+        background: #0878f9;
+        color: white;
+        border: none;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #0565d4;
+    }
+
+    .submit-btn:active {
+        transform: scale(0.98);
+    }
+
+</style>
+</head>
+
+</head>
+
+<body class="bg-[#f3f4f6] min-h-screen">
+
+    <main class="max-w-md mx-auto min-h-screen bg-[#f3f4f6]">
+
+        <!-- HEADER -->
+
+        <header class="bg-white px-4 py-3 flex justify-between items-center border-t-4 border-blue-500 border-b border-gray-100">
+
+            <div class="flex items-center gap-2">
+
+                <div class="text-3xl font-bold text-blue-600">
+                    ✓
+                </div>
+
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900" id="balance">
+                        45000
+                    </h2>
+
+                    <p class="text-[11px] text-gray-400">
+                        Available Balance
+                    </p>
+                </div>
+
+            </div>
+
+            <button id="logoutBtn"
+                class="btn btn-sm bg-white border border-gray-200 text-gray-500 rounded-lg font-normal">
+
+                ↪ Log Out
+
+            </button>
+
+        </header>
+
+
+        
+        <section class="bg-white px-5 pt-5 pb-4">
+
+            <h1 class="text-lg font-bold text-gray-900 mb-2">
+                🔥 Welcome to MOONs!
+            </h1>
+
+            <p class="text-xs text-gray-500 leading-5">
+                Enjoy easy and convenient financial services with us.
+                <br>
+                Cashout charge is low and
+            </p>
+
+        </section>
+
+
+     
+        <section class="bg-white px-3 pb-4">
+
+            <div class="grid grid-cols-3 gap-2.5">
+
+                <button class="service-btn" data-page="addMoney">
+                    <span class="text-xl"><img src="./assets/purse1.png" alt=""></span>
+                    <span>Add Money</span>
+                </button>
+
+                <button class="service-btn" data-page="cashout">
+                    <span class="text-xl"><img src="./assets/money1.png" alt=""></span>
+                    <span>Cashout</span>
+                </button>
+
+                <button class="service-btn" data-page="transfer">
+                    <span class="text-xl"><img src="./assets/money1.png" alt=""></span>
+                    <span>Transfer Money</span>
+                </button>
+
+                <button class="service-btn" data-page="bonus">
+                    <span class="text-xl"><img src="./assets/bonus1.png" alt=""></span>
+                    <span>Get Bonus</span>
+                </button>
+
+                <button class="service-btn" data-page="bill">
+                    <span class="text-xl"><img src="./assets/transaction1.png" alt=""></span>
+                    <span>Pay Bill</span>
+                </button>
+
+                <button class="service-btn" data-page="transactions">
+                    <span class="text-xl">💳</span>
+                    <span>Transactions</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+       
+        <section class="px-3 pt-5 pb-10">
+
+
+            <!-- 1. ADD MONEY -->
+
+            <div class="service-page hidden" id="addMoney">
+
+                <h2 class="font-bold text-base text-gray-800 mb-3">
+                    Add Money
+                </h2>
+
+                <form id="addMoneyForm" class="bg-white rounded-2xl p-4 space-y-3">
+
+                    <div>
+                        <label class="form-label" for="addBank">Select A Bank</label>
+
+                        <select id="addBank" class="form-input" required>
+                            <option value="" disabled selected>Select bank</option>
+                            <option>Dutch Bangla Bank</option>
+                            <option>BRAC Bank</option>
+                            <option>Islami Bank</option>
+                            <option>Sonali Bank</option>
+                            <option>City Bank</option>
+                            <option>Eastern Bank</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="addAccount">Bank Account Number</label>
+
+                        <input id="addAccount" type="text"
+                            placeholder="Enter account number"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="addAmount">Amount to Add</label>
+
+                        <input id="addAmount" type="number" min="1"
+                            placeholder="Add amount"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="addPin">Pin Number</label>
+
+                        <input id="addPin" type="password"
+                            inputmode="numeric" maxlength="4"
+                            placeholder="Enter 4 digit pin number"
+                            class="form-input" required>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Add Money
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 2. CASH OUT -->
+
+            <div class="service-page hidden" id="cashout">
+
+                <h2 class="font-bold text-base text-gray-800 mb-3">
+                    Cash Out
+                </h2>
+
+                <form id="cashoutForm" class="bg-white rounded-2xl p-4 space-y-3">
+
+                    <div>
+                        <label class="form-label" for="agentNumber">Agent Number</label>
+
+                        <input id="agentNumber" type="tel"
+                            inputmode="numeric" maxlength="11"
+                            placeholder="Enter 11 digit number"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="cashoutAmount">Amount</label>
+
+                        <input id="cashoutAmount" type="number" min="1"
+                            placeholder="Enter amount to withdraw"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="cashoutPin">Pin Number</label>
+
+                        <input id="cashoutPin" type="password"
+                            inputmode="numeric" maxlength="4"
+                            placeholder="Enter 4 digit pin number"
+                            class="form-input" required>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Withdraw Money
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 3. TRANSFER MONEY -->
+
+            <div class="service-page hidden" id="transfer">
+
+                <h2 class="font-bold text-base text-gray-800 mb-3">
+                    Transfer Money
+                </h2>
+
+                <form id="transferForm" class="bg-white rounded-2xl p-4 space-y-3">
+
+                    <div>
+                        <label class="form-label" for="receiverNumber">
+                            User Account Number
+                        </label>
+
+                        <input id="receiverNumber" type="tel"
+                            inputmode="numeric" maxlength="11"
+                            placeholder="Enter 11 digit number"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="transferAmount">
+                            Amount
+                        </label>
+
+                        <input id="transferAmount" type="number" min="1"
+                            placeholder="Enter amount to transfer"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="transferPin">
+                            Pin Number
+                        </label>
+
+                        <input id="transferPin" type="password"
+                            inputmode="numeric" maxlength="4"
+                            placeholder="Enter 4 digit pin number"
+                            class="form-input" required>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Send Now
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 4. GET BONUS -->
+
+            <div class="service-page hidden" id="bonus">
+
+                <h2 class="font-bold text-base text-gray-800 mb-3">
+                    Get Bonus
+                </h2>
+
+                <form id="bonusForm" class="bg-white rounded-2xl p-4 space-y-3">
+
+                    <div>
+                        <label class="form-label" for="coupon">
+                            Enter Bonus Coupon
+                        </label>
+
+                        <input id="coupon" type="text"
+                            placeholder="Enter your coupon"
+                            class="form-input" required>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Get Bonus
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 5. PAY BILL -->
+
+            <div class="service-page hidden" id="bill">
+
+                <h2 class="font-bold text-base text-gray-800 mb-3">
+                    Pay Bill
+                </h2>
+
+                <form id="billForm" class="bg-white rounded-2xl p-4 space-y-3">
+
+                    <div>
+                        <label class="form-label" for="billType">
+                            Select To Pay
+                        </label>
+
+                        <select id="billType" class="form-input" required>
+                            <option value="" disabled selected>Select bill</option>
+                            <option>Electricity Bill</option>
+                            <option>Gas Bill</option>
+                            <option>Water Bill</option>
+                            <option>Internet Bill</option>
+                            <option>Education Fee</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="billerAccount">
+                            Biller Account Number
+                        </label>
+
+                        <input id="billerAccount" type="text"
+                            placeholder="Enter account number"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="billAmount">
+                            Amount to Pay
+                        </label>
+
+                        <input id="billAmount" type="number" min="1"
+                            placeholder="Add amount to pay"
+                            class="form-input" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="billPin">
+                            Pin Number
+                        </label>
+
+                        <input id="billPin" type="password"
+                            inputmode="numeric" maxlength="4"
+                            placeholder="Enter 4 digit pin number"
+                            class="form-input" required>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Pay Now
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- 6. TRANSACTION HISTORY -->
+
+            <div class="service-page hidden" id="transactions">
+
+                <div class="flex justify-between items-center mb-4">
+
+                    <h2 class="font-bold text-base text-gray-800">
+                        Transaction History
+                    </h2>
+
+                    <span class="text-xs text-gray-400" id="transactionCount">
+                        0 Transactions
+                    </span>
+
+                </div>
+
+                <div id="transactionList" class="space-y-3">
+
+                    <div class="bg-white rounded-xl p-4 text-center text-sm text-gray-400">
+                        No transactions yet.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="./home.js"></script>
+
+</body>
+</html>
